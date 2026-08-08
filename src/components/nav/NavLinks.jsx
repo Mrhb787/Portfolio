@@ -29,7 +29,7 @@ const NavLinkProvider = ({data}) => {
   }, []);
 
   return (
-    <Stack direction="row" spacing={2}>
+    <Stack className="nav-links" direction="row" spacing={0.5}>
       {data.map((link) => {
         return (
           <Fragment key={link}>

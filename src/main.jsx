@@ -1,23 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 
-// App
 import App from "./app/App";
-
-// index css
 import "./index.css";
-
 import reportWebVitals from "./reportWebVitals";
 
-// Browser Router
-import {BrowserRouter as Router} from "react-router-dom";
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
   <React.StrictMode>
-    <Router basename="/Portfolio">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
-    </Router>
-  </React.StrictMode>
+    </BrowserRouter>
+  </React.StrictMode>,
 );
+
 reportWebVitals();

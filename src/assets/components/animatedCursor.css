@@ -1,0 +1,84 @@
+.animated-cursor {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.animated-cursor__position {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  will-change: transform;
+}
+
+.animated-cursor__position[data-visible="true"] {
+  opacity: 1;
+}
+
+.animated-cursor__dot,
+.animated-cursor__orbit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+
+.animated-cursor__dot {
+  width: 7px;
+  height: 7px;
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.animated-cursor__orbit {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 12px rgba(255, 255, 255, 0.25),
+    inset 0 0 9px rgba(255, 255, 255, 0.12);
+  animation: cursor-pulse 1.8s ease-in-out infinite;
+  transition:
+    width 180ms ease,
+    height 180ms ease,
+    border-width 180ms ease,
+    opacity 180ms ease;
+}
+
+.animated-cursor__position[data-hover="true"] .animated-cursor__orbit {
+  width: 52px;
+  height: 52px;
+  border-width: 2px;
+}
+
+.animated-cursor__position[data-pressed="true"] .animated-cursor__orbit {
+  width: 24px;
+  height: 24px;
+  opacity: 0.65;
+}
+
+@keyframes cursor-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(255, 255, 255, 0.18),
+      inset 0 0 7px rgba(255, 255, 255, 0.08);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(255, 255, 255, 0.38),
+      inset 0 0 12px rgba(255, 255, 255, 0.18);
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .animated-cursor {
+    display: none;
+  }
+}

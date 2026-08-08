@@ -1,5 +1,15 @@
 # Portfolio
 
+## Development
+
+```bash
+nvm use
+npm i
+npm run dev
+```
+
+The project requires Node.js 20.19 or newer. The checked-in `.nvmrc` selects Node.js 22.
+
 ## Hosting
 
 [Portfolio](https://mrhb787.github.io/Portfolio/)

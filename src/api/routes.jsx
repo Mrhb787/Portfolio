@@ -1,14 +1,15 @@
-import {useRoutes} from "react-router-dom";
+import { useRoutes } from "react-router-dom";
 
-// Components
 import Home from "../components/home/home";
-const Router = ({data}) => {
+
+const Router = ({ data }) => {
   const routes = useRoutes([
     {
       path: "/",
       element: <Home data={data} />,
     },
   ]);
+
   return routes;
 };
 

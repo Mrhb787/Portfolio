@@ -1,49 +1,273 @@
-.MuiAppBar-root {
-    background-color: rgb(0, 0, 0) !important;
+.liquid-nav.MuiAppBar-root {
+  --glass-x: 50%;
+  --glass-y: 0px;
+  width: min(calc(100% - 40px), 1320px);
+  margin: 12px auto 0;
+  top: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 17px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(255, 255, 255, 0.025) 38%,
+      rgba(255, 255, 255, 0.055) 72%,
+      rgba(255, 255, 255, 0.025)
+    ),
+    rgba(7, 7, 11, 0.76) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.liquid-nav::before,
+.liquid-nav::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.liquid-nav::before {
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      220px circle at var(--glass-x) var(--glass-y),
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.055) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      100deg,
+      transparent 12%,
+      rgba(255, 255, 255, 0.045) 48%,
+      transparent 78%
+    );
+  transition: background-position 180ms ease;
+}
+
+.liquid-nav::after {
+  z-index: 1;
+  top: -120px;
+  left: -80px;
+  width: 270px;
+  height: 230px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 40%, rgba(255, 111, 49, 0.28), transparent 46%),
+    radial-gradient(circle at 68% 58%, rgba(111, 77, 255, 0.22), transparent 55%);
+  filter: blur(18px);
+  opacity: 0.48;
+  animation: liquid-drift 9s ease-in-out infinite alternate;
+}
+
+.nav-toolbar.MuiToolbar-root {
+  position: relative;
+  z-index: 2;
+  min-height: 52px;
+  padding: 0 16px;
 }
 
 .nav-head {
-    padding: 5px 0px;
-    flex-grow: 1;
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  padding: 5px 0;
 }
 
-.nav-title {
-    font-size: 18px !important;
-    font-weight: bolder;
-    letter-spacing: 0.5px !important;
+.nav-title.MuiTypography-root {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  white-space: nowrap;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.16);
+}
+
+.nav-title::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  content: "";
+  background: #72ff9d;
+  box-shadow: 0 0 0 4px rgba(114, 255, 157, 0.1), 0 0 14px #72ff9d;
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+.nav-links {
+  counter-reset: nav-item;
+  align-items: center;
+}
+
+.nav-links > a {
+  counter-increment: nav-item;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  color: inherit;
 }
 
 .navlink {
-    display: inline-block;
-    color: #8f8f8f;
-    text-transform: capitalize;
-    font-size: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.navlink::before {
+  content: "0" counter(nav-item);
+  color: rgba(255, 255, 255, 0.32);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0;
+  transition: color 220ms ease;
+}
+
+.navlink::after {
+  position: absolute;
+  right: 9px;
+  bottom: 4px;
+  left: 9px;
+  height: 1px;
+  border-radius: 999px;
+  content: "";
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms ease;
+}
+
+.navlink:hover {
+  color: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.075);
+  transform: translateY(-1px);
+}
+
+.navlink:hover::before,
+.navlink-active::before {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.navlink:hover::after,
+.navlink-active::after {
+  transform: scaleX(1);
 }
 
 .navlink-active {
-    color: #ffffff !important;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.13);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.045));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
-.navlink:after {
-    display: block;
-    padding: 2px;
-    content: '';
-    border-bottom: solid 1px #ffffff;
-    transform: scaleX(0);
-    transition: transform 250ms ease-in-out;
+@keyframes liquid-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+
+  100% {
+    transform: translate3d(1120px, 30px, 0) rotate(16deg);
+  }
 }
 
-.navlink:hover:after {
-    transform: scaleX(1);
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 
-.navlink-active:after {
-    transform: scaleX(1);
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-nav.MuiAppBar-root {
+    background: rgba(10, 10, 14, 0.96) !important;
+  }
 }
 
+@media screen and (max-width: 820px) {
+  .liquid-nav.MuiAppBar-root {
+    width: calc(100% - 16px);
+    margin-top: 8px;
+    top: 8px;
+    border-radius: 16px;
+  }
 
-@media screen and (max-width: 600px) {
-    .base-link.MuiTypography-root {
-        font-size: 12px;
-    }
+  .nav-toolbar.MuiToolbar-root {
+    min-height: 54px;
+    padding: 0 8px;
+  }
+
+  .nav-head {
+    display: none;
+  }
+
+  .nav-links.MuiStack-root {
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .navlink {
+    gap: 0;
+    padding: 8px 7px;
+    font-size: 9px;
+  }
+
+  .navlink::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-nav::after,
+  .nav-title::before {
+    animation: none;
+  }
+
+  .navlink,
+  .navlink::before,
+  .navlink::after {
+    transition: none;
+  }
 }
