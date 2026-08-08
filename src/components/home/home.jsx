@@ -8,20 +8,27 @@ import {reveal} from "../../assets/utils";
 import About from "./about";
 import Education from "./education";
 import Experience from "./experience";
-import Projects from "./projects";
 import Contact from "./contact";
 import LandingPage from "./landingpage";
 
 const Home = ({data}) => {
+  const currentOrganization = data.components.experience.details.organizations.find(
+    (organization) => organization.isCurrentOrganization,
+  );
+
   const Sections = [
     <LandingPage
       data={data.components.landingPage}
+      meta={data.meta}
       resume={data.meta.resume}
+      experienceMonths={
+        data.components.experience.details.totalFullTimeExperience
+      }
+      currentOrganization={currentOrganization}
     />,
     <About data={data.components.about} meta={data.meta} />,
     <Experience data={data.components.experience} />,
     <Education data={data.components.education} />,
-    <Projects />,
     <Contact data={data.meta} />,
   ];
 

@@ -1,6 +1,9 @@
 {
   "meta": {
     "name": "Abhishek Singh",
+    "location": "Gurgaon, India",
+    "phone": "+91-8303186235",
+    "leetCode": "mrhitman",
     "photo": "local",
     "emails": [
       {
@@ -36,6 +39,11 @@
           "platform": "topmate",
           "url": "https://topmate.io/abhishekworks787",
           "username": "abhishekworks787"
+        },
+        {
+          "platform": "leetcode",
+          "url": "https://leetcode.com/u/MrHb787/",
+          "username": "MrHb787"
         }
       ]
     },
@@ -56,19 +64,18 @@
         }
       ]
     },
-    "tag": "Dev"
+    "tag": "SDE-2"
   },
   "components": {
     "navbar": {
       "bgColor": "#000000",
-      "navTitle": "Abhishek | Software Engineer",
+      "navTitle": "Abhishek | Backend Engineer",
       "navLogo": null,
       "navLinks": [
         "home",
         "about",
         "experience",
         "education",
-        "projects",
         "contact"
       ]
     },
@@ -77,80 +84,168 @@
       "bgImage": "https://wallpaperaccess.com/full/312629.jpg",
       "title": "Hi",
       "subtitle": "It's Abhishek",
-      "designation": "OTAKU | Backend Engineer",
-      "intro": "Experience in building microservices and scalable systems"
+      "designation": "SDE-2 | Backend Engineer",
+      "intro": "Building scalable distributed systems and product platforms with ownership across architecture, integrations, performance, and end-to-end delivery."
     },
     "about": {
       "bgColor": "#ffffff",
       "bgImage": null,
       "details": {
         "college": "Indian Institute Of Information Technology, Lucknow",
-        "motto": "Descipline defeats Talent!",
-        "hobbies": "I like anime, gym & playing minecraft"
+        "motto": "Discipline defeats talent when talent lacks discipline.",
+        "hobbies": "Anime, strength training, and Minecraft/Clash of clans.",
+        "bio": "I am a backend engineer who enjoys turning complex business problems into reliable systems. My work spans distributed platforms, high-throughput APIs, event-driven workflows, and product experiences used at scale.",
+        "principles": [
+          {
+            "title": "Own the outcome",
+            "description": "I think beyond tickets and stay accountable from architecture through production impact."
+          },
+          {
+            "title": "Design for reality",
+            "description": "Retries, observability, failure modes, and operability belong in the design from day one."
+          },
+          {
+            "title": "Earn complexity",
+            "description": "The simplest solution that solves the real constraint is usually the strongest one."
+          }
+        ]
       }
     },
     "experience": {
       "bgColor": "",
       "bgImage": "",
       "details": {
-        "totalExperienceInMonths": 36,
+        "totalExperienceInMonths": 49,
         "totalInternshipExperience": 13,
-        "totalFullTimeExperience": 23,
+        "totalFullTimeExperience": 36,
         "totalCompaniesWorkedFor": 5,
         "isStudent": false,
         "organizations": [
           {
             "organizationId": 1,
             "organizationLogo": "https://play-lh.googleusercontent.com/Zqv3j3gWCWrxuHW1VkRKNWso3beRsrwPCj58kG_Ile6iGGSf1YfkPYhKExXKY7_L0lU",
-            "organizationName": "Zomato Lmt.",
+            "organizationName": "Zomato | Hyperpure",
             "isCurrentOrganization": true,
             "experience": [
+              {
+                "id": 2,
+                "position": "SDE-2",
+                "employmentType": "Full Time",
+                "timeline": {
+                  "startDate": "Jan, 2026",
+                  "endDate": null,
+                  "isCurrent": true
+                },
+                "projects": [
+            {
+              "title": "Hyperpure OneFlow",
+              "details": "Architected and led an extensible POS integration platform processing 5.7K+ orders per month and ₹3Cr+ monthly GMV with approximately 99.9% synchronization success. Standardized webhook ordering, automated purchase-order and goods-received workflows, retries, and manual recovery across 7+ partners including DotPe, SupplyNote, NetSuite, SAP, Boba Bhai, Reliance, and Odoo.",
+              "metrics": [
+                {"value": "5.7K+", "label": "orders / month"},
+                {"value": "₹3Cr+", "label": "monthly GMV"},
+                {"value": "99.9%", "label": "sync success"},
+                {"value": "7+", "label": "partners"}
+              ]
+            },
+            {
+              "title": "Homepage Platform",
+              "details": "Designed a Factory Pattern-based, backend-driven homepage API serving roughly 1M requests per day through 14 APIs with 1-2.5 second end-to-end latency and 700-800ms API latency. Parallel processing and caching allow sections to be added or removed through backend-only changes.",
+              "metrics": [
+                {"value": "1M", "label": "requests / day"},
+                {"value": "14", "label": "APIs orchestrated"},
+                {"value": "700–800ms", "label": "API latency"}
+              ]
+            },
+            {
+              "title": "Promotion Platform",
+              "details": "Designed the end-to-end architecture for a highly configurable promotion platform across app and web, serving millions of requests per day with 2-3ms average response times using DynamoDB and optimized Redis and Elasticsearch caching.",
+              "metrics": [
+                {"value": "Millions", "label": "requests / day"},
+                {"value": "2–3ms", "label": "average response"}
+              ]
+            },
+            {
+              "title": "Delivery Slot Abuse Detection",
+              "details": "Built abuse detection for delivery-slot misuse, reducing return-order tickets by approximately 5% and saving around ₹80K per day in refund costs after a Pan-India rollout.",
+              "metrics": [
+                {"value": "−5%", "label": "return tickets"},
+                {"value": "₹80K", "label": "saved / day"}
+              ]
+                  },
+                  {
+                    "title": "Product Details Web Revamp",
+                    "details": "Led backend and frontend development of Hyperpure's new product-details experience, improving product, offer, and metadata visibility on web to strengthen discovery and add-to-cart opportunities."
+                  }
+                ],
+                "skills": [
+                  "Go",
+                  "gRPC",
+                  "Kafka",
+                  "AWS",
+                  "DynamoDB",
+                  "PostgreSQL / RDS",
+                  "Redis",
+                  "Elasticsearch",
+                  "Docker",
+                  "React",
+                  "Next.js"
+                ]
+              },
               {
                 "id": 1,
                 "position": "SDE - 1",
                 "employmentType": "Full Time",
                 "timeline": {
                   "startDate": "May, 2024",
-                  "endDate": null,
-                  "isCurrent": true
+                  "endDate": "Dec, 2025",
+                  "isCurrent": false
                 },
                 "projects": [
                   {
                     "title": "SplitCart Orders Controller",
-                    "details": "Designed and built a modern, interface-based controller (SplitCartOrdersController) to replace the monolithic GetSplitCartOrders. This controller modularized the logic into discrete, testable operations with clearly defined responsibilities. It also allowed improved observability, better async handling, and extensibility for future use cases."
+                    "details": "Replaced the monolithic GetSplitCartOrders flow with a modern interface-driven controller, improving modularity, testability, observability, asynchronous handling, and extensibility."
                   },
-                  {
-                    "title": "Hyperpure Homepage Single Api",
-                    "details": "Designed and built a modern, interface-based api controller to fetch all homepage data in a single api call for Hyperpure. This replaced multiple dependent calls with a single call, improving performance and reducing latency. The new controller utilized modular operations for better maintainability and scalability."
+            {
+              "title": "Custom Quantity Based Pricing",
+                    "details": "Built a Kafka-driven pricing ETL for quantity-based price overrides, replacing manual admin operations with automated and repeatable pricing workflows."
                   },
-                  {
-                    "title": "Custom Quantity Based Pricing",
-                    "details": "Developed a Kafka-driven ETL system to override product pricing based on custom quantity rules. Impact: Automated pricing updates by eliminating manual overrides via the admin dashboard, saving time and reducing human errors for ops and dev teams."
-                  },
-                  {
-                    "title": "Petpooja Integration",
-                    "details": "Launched a new flow for onboarding and ordering from PetPooja, enhancing adoption and transaction rates. Impact: Daily average orders grew from 14 to 61; GMV increased from 83,981.00 to396,285.00 (≈3.5x growth)."
-                  },
-                  {
-                    "title": "Hyperpure Express Web Integration",
-                    "details": "Integrated Express ordering on the Hyperpure website to enable faster deliveries. Impact: Average daily GMV of 671,285.04 with 77-101 daily orders from web (and growing rapidly)"
-                  },
-                  {
-                    "title": "Order Delivery Flow Enhancements",
-                    "details": "Launched a new order-delivery flow handling consumer and delivery agent actions in real time, reducing return tickets by 8.1% and saving 80K in refunds (and improving)."
+            {
+              "title": "Petpooja Integration",
+              "details": "Built and launched the PetPooja onboarding and ordering flow, scaling daily orders from 14 to 120 and average daily GMV from ₹83.9K to ₹10.96L - approximately 13x growth.",
+              "metrics": [
+                {"value": "13×", "label": "GMV growth"},
+                {"value": "120", "label": "orders / day"},
+                {"value": "₹10.96L", "label": "daily GMV"}
+              ]
+            },
+            {
+              "title": "Hyperpure Express Web Integration",
+              "details": "Integrated Express Ordering into Hyperpure's web platform, scaling the flow to 170-190 daily orders and approximately ₹22.4L in average daily GMV.",
+              "metrics": [
+                {"value": "170–190", "label": "orders / day"},
+                {"value": "₹22.4L", "label": "daily GMV"}
+              ]
+            },
+            {
+              "title": "Order Delivery Flow Enhancements",
+              "details": "Launched a real-time consumer and delivery-agent flow that reduced return tickets by 8.1% and saved approximately ₹80K in refunds.",
+              "metrics": [
+                {"value": "−8.1%", "label": "return tickets"},
+                {"value": "₹80K", "label": "refunds saved"}
+              ]
                   }
                 ],
                 "skills": [
                   "Go",
-                  "GRpc",
+                  "gRPC",
                   "Python",
                   "Kafka",
                   "Datadog",
                   "DynamoDB",
-                  "RDS",
+                  "PostgreSQL / RDS",
                   "Redis",
-                  "ReactJs",
-                  "NextJs"
+                  "React",
+                  "Next.js"
                 ]
               }
             ]
@@ -158,12 +253,12 @@
           {
             "organizationId": 2,
             "organizationLogo": "https://raw.githubusercontent.com/Bookshlf-in/Website/refs/heads/main/public/images/smallLogo.png",
-            "organizationName": "Bookshlf | ARA Technologies",
+            "organizationName": "Bookshlf",
             "isCurrentOrganization": false,
             "experience": [
               {
                 "id": 1,
-                "position": "Founding Engineer",
+                "position": "Co-Founder",
                 "employmentType": "Full Time",
                 "timeline": {
                   "startDate": "July, 2023",
@@ -173,22 +268,30 @@
                 "projects": [
                   {
                     "title": "Ordering Funnel",
-                    "details": "Worked with the team to streamline order funneling by tracking what consumers issues consumers were facing"
+                    "details": "Built the cart-to-order flow for an e-commerce platform focused on used competitive-exam books."
                   },
                   {
                     "title": "UI/UX",
-                    "details": "Worked with the Product Manager and UI/UX team to make user book purchase journey, book approve journey, admin panel, statistics etc."
+                    "details": "Designed and delivered the book purchase journey, book approval flow, ticketing dashboards, admin workflows, and product statistics."
                   },
                   {
                     "title": "Bookshlf Packages",
-                    "details": "Built various packages in react and javascript for bookshlf"
+                    "details": "Developed reusable React and JavaScript packages supporting the product's frontend platform."
                   },
                   {
                     "title": "Bookshlf APIs",
-                    "details": "Worked with backend team to geneate apis schema with versioning"
+                    "details": "Designed versioned APIs and integrated Stripe, Razorpay, and Google Pay into the commerce flow."
                   }
                 ],
-                "skills": ["Product", "Figma", "Javascript", "RestAPIs"]
+                "skills": [
+                  "Product Engineering",
+                  "JavaScript",
+                  "React",
+                  "REST APIs",
+                  "Stripe",
+                  "Razorpay",
+                  "Google Pay"
+                ]
               }
             ]
           },
@@ -302,24 +405,24 @@
         ],
         "technologies": [
           {
-            "logo": "https://upload.wikimedia.org/wikipedia/commons/1/19/C_Logo.png?20201023095457",
-            "name": "C",
-            "ratingOutOf100": 91
+            "logo": "https://go.dev/blog/go-brand/Go-Logo/PNG/Go-Logo_Blue.png",
+            "name": "Go",
+            "ratingOutOf100": 92
           },
           {
             "logo": "https://cdn-icons-png.flaticon.com/512/6132/6132222.png",
             "name": "C++",
-            "ratingOutOf100": 95
+            "ratingOutOf100": 82
           },
           {
-            "logo": "https://cdn-icons-png.flaticon.com/512/5968/5968282.png",
-            "name": "Java",
-            "ratingOutOf100": 75
+            "logo": "https://cdn-icons-png.flaticon.com/512/5968/5968292.png",
+            "name": "JavaScript",
+            "ratingOutOf100": 86
           },
           {
             "logo": "https://cdn-icons-png.flaticon.com/512/5968/5968350.png",
             "name": "Python",
-            "ratingOutOf100": 65
+            "ratingOutOf100": 84
           },
           {
             "logo": "https://cdn-icons-png.flaticon.com/512/1126/1126012.png",
@@ -327,19 +430,19 @@
             "ratingOutOf100": 80
           },
           {
-            "logo": "https://static.javatpoint.com/springboot/images/spring-boot-tutorial.jpg",
-            "name": "SpringBoot",
-            "ratingOutOf100": 65
+            "logo": "https://cdn-icons-png.flaticon.com/512/919/919853.png",
+            "name": "Kafka",
+            "ratingOutOf100": 88
           },
           {
-            "logo": "https://w7.pngwing.com/pngs/159/366/png-transparent-django-python-computer-icons-logo-python-text-label-rectangle-thumbnail.png",
-            "name": "Django",
-            "ratingOutOf100": 55
+            "logo": "https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png",
+            "name": "AWS",
+            "ratingOutOf100": 84
           },
           {
             "logo": "https://cdn-icons-png.flaticon.com/512/1493/1493169.png",
             "name": "REST APIs",
-            "ratingOutOf100": 75
+            "ratingOutOf100": 90
           }
         ]
       }
@@ -348,9 +451,9 @@
       "graduation": {
         "instituteName": "Indian Institute Of Information Technology, Lucknow",
         "instituteLogo": "https://iiitl.ac.in/wp-content/uploads/2019/10/Final_Logo_IIITL.png",
-        "degree": "Bachelor's Of Technology",
+        "degree": "B.Tech",
         "major": "Information Technology",
-        "grade": "8.91 CGPA",
+        "grade": "8.91 / 10 CGPA",
         "startYear": "2019",
         "endYear": "2023"
       },
@@ -362,7 +465,7 @@
           "Physics",
           "Chemistry",
           "Mathematics",
-          "Informatic Practices",
+      "Informatics Practices",
           "English"
         ],
         "class": "12",
@@ -377,7 +480,7 @@
         "subjects": [
           "Science",
           "Maths",
-          "Histroy",
+      "History",
           "Economics",
           "Geography",
           "English",

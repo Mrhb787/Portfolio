@@ -17,7 +17,7 @@ export const screenHeight = () => {
 
 // get the active section
 export const getActiveSection = () => {
-  const sections = document.querySelectorAll("section");
+  const sections = document.querySelectorAll(".main > section");
   const currentPosition = window.scrollY;
   var currHeight = 0;
   for (var s = 0; s < sections.length; s++) {
@@ -41,7 +41,7 @@ export const dispatchDriveDownloadLink = (driveLink) => {
 
 // get current section
 export const currentSection = (url) => {
-  return url ? url.replace("#", "") : "Home";
+  return url ? url.replace("#", "") : "home";
 };
 
 // reveal a element on scroll

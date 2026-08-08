@@ -1,118 +1,197 @@
-// import {Fragment} from "react";
-import { Card, Divider, Chip } from '@mui/joy';
-import { Stack, Typography } from '@mui/material';
+import apsKanpurLogo from "../../assets/static/images/aps-kanpur.png";
 
-const EducationItem = (props) => {
+const getScorePercentage = (grade) => {
+  const value = Number.parseFloat(grade);
+
+  if (grade.includes("%")) return value;
+  if (grade.toLowerCase().includes("cgpa")) return value * 10;
+
+  return value;
+};
+
+const EducationRecord = ({record, index, featured = false}) => {
+  const scorePercentage = getScorePercentage(record.grade);
+
   return (
-    <Card variant="outlined" className="reveal">
-      <Stack direction="row" spacing={2} className="education-item">
-        <img src={props.logo} alt="logo" className="item-img" />
-        <Stack spacing={1} sx={{ width: '100%' }}>
-          <Stack direction="row" justifyContent="space-between">
-            <Typography variant="body1" sx={{ maxWidth: 350 }}>
-              {props.name}
-            </Typography>
-            <Typography variant="caption">
-              {props.startYear} - {props.endYear}
-            </Typography>
-          </Stack>
-          <Divider />
-          <Stack direction="row" justifyContent="space-between">
-            <Typography variant="body1" sx={{ maxWidth: 300 }}>
-              {props.degree || props.board}
-            </Typography>
-            <Typography variant="caption">
-              {props.major || 'Class ' + props.class}
-            </Typography>
-          </Stack>
-          <Divider />
-          <Stack
-            direction="row"
-            alignItems="center"
-            flexWrap="wrap"
-            sx={{ maxWidth: 450 }}
+    <article
+      className={`education-record reveal${
+        featured ? " education-record--featured" : ""
+      }`}
+    >
+      <div className="education-record-index" aria-hidden="true">
+        <span>{String(index + 1).padStart(2, "0")}</span>
+        <i />
+      </div>
+
+      <div className="education-record-main">
+        <header className="education-record-header">
+          <div className="education-institution">
+            <img
+              src={record.logo}
+              alt={`${record.institution} logo`}
+              loading="lazy"
+            />
+            <div>
+              <span>{record.level}</span>
+              <h3>{record.institution}</h3>
+            </div>
+          </div>
+
+          <div className="education-period">
+            <span>Academic period</span>
+            <strong>
+              {record.startYear} — {record.endYear}
+            </strong>
+          </div>
+        </header>
+
+        <div className="education-record-body">
+          <div className="education-credential">
+            <span>{record.credentialLabel}</span>
+            <h4>{record.credential}</h4>
+            {record.focus && <p>{record.focus}</p>}
+          </div>
+
+          <div
+            className="education-score"
+            aria-label={`Score ${record.grade}`}
           >
-            {props.subjects &&
-              props.subjects.map((subject, index) => {
-                return (
-                  <Chip
-                    size="sm"
-                    key={subject}
-                    sx={
-                      index > 0
-                        ? { marginLeft: '8px', marginTop: '8px' }
-                        : { marginTop: '8px' }
-                    }
-                  >
-                    {subject}
-                  </Chip>
-                );
-              })}
-          </Stack>
-          <Typography>
-            Score : <strong>{props.grade}</strong>
-          </Typography>
-        </Stack>
-      </Stack>
-    </Card>
+            <div>
+              <span>Academic score</span>
+              <strong>{record.grade}</strong>
+            </div>
+            <i aria-hidden="true">
+              <b style={{width: `${Math.min(scorePercentage, 100)}%`}} />
+            </i>
+            <small>{scorePercentage}% of grading scale</small>
+          </div>
+        </div>
+
+        {record.subjects?.length > 0 && (
+          <div className="education-subjects">
+            <span>Core subjects</span>
+            <div>
+              {record.subjects.map((subject) => (
+                <i key={subject}>{subject}</i>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
   );
 };
 
-const Education = ({ data }) => {
-  const juniorHighSchoolData = data.juniorHighSchool;
-  const highSchoolData = data.highSchool;
-  const graduationData = data.graduation;
-  // const otherEducationData = data.other;
+const Education = ({data}) => {
+  const records = [
+    {
+      level: "Undergraduate · University",
+      institution: data.graduation.instituteName,
+      logo: data.graduation.instituteLogo,
+      credentialLabel: "Degree",
+      credential: `${data.graduation.degree} in ${data.graduation.major}`,
+      focus: "Information technology · engineering foundation",
+      grade: data.graduation.grade,
+      startYear: data.graduation.startYear,
+      endYear: data.graduation.endYear,
+    },
+    {
+      level: "Senior Secondary · School",
+      institution: data.highSchool.schoolName,
+      logo: apsKanpurLogo,
+      credentialLabel: "Qualification",
+      credential: `Class XII · ${data.highSchool.schoolBoard}`,
+      grade: data.highSchool.grade,
+      subjects: data.highSchool.subjects,
+      startYear: data.highSchool.startYear,
+      endYear: data.highSchool.endYear,
+    },
+    {
+      level: "Secondary · School",
+      institution: data.juniorHighSchool.schoolName,
+      logo: apsKanpurLogo,
+      credentialLabel: "Qualification",
+      credential: `Class X · ${data.juniorHighSchool.schoolBoard}`,
+      grade: data.juniorHighSchool.grade,
+      subjects: data.juniorHighSchool.subjects,
+      startYear: data.juniorHighSchool.startYear,
+      endYear: data.juniorHighSchool.endYear,
+    },
+  ];
+  const earliestYear = Math.min(...records.map((record) => record.startYear));
+  const latestYear = Math.max(...records.map((record) => record.endYear));
+  const institutionCount = new Set(
+    records.map((record) => record.institution),
+  ).size;
+
   return (
-    <Stack className="fadeIn section-sm education" spacing={1}>
-      <Typography variant="h1" className="reveal">
-        <span className="education-title">Education</span>
-      </Typography>
-      <Stack spacing={2} direction="row">
-        <EducationItem
-          logo={graduationData.instituteLogo}
-          name={graduationData.instituteName}
-          major={graduationData.major}
-          degree={graduationData.degree}
-          startYear={graduationData.startYear}
-          endYear={graduationData.endYear}
-          grade={graduationData.grade}
-        />
-        <EducationItem
-          logo={highSchoolData.schoolLogo}
-          name={highSchoolData.schoolName}
-          board={highSchoolData.schoolBoard}
-          class={highSchoolData.class}
-          subjects={highSchoolData.subjects}
-          startYear={highSchoolData.startYear}
-          endYear={highSchoolData.endYear}
-          grade={highSchoolData.grade}
-        />
-        <EducationItem
-          logo={juniorHighSchoolData.schoolLogo}
-          name={juniorHighSchoolData.schoolName}
-          board={juniorHighSchoolData.schoolBoard}
-          class={juniorHighSchoolData.class}
-          subjects={juniorHighSchoolData.subjects}
-          startYear={juniorHighSchoolData.startYear}
-          endYear={juniorHighSchoolData.endYear}
-          grade={juniorHighSchoolData.grade}
-        />
-        {/* {otherEducationData.map((other) => (
-          <Fragment key={other.id}>
-            <EducationItem
-              logo={other.instituteLogo}
-              name={other.instituteName}
-              major={other.major}
-              degree={other.degree}
-              startYear={other.startYear}
-              endYear={other.endYear}
-              grade={other.grade}
-            />
-          </Fragment>
-        ))} */}
-      </Stack>
-    </Stack>
+    <div className="education-section">
+      <div className="education-blueprint" aria-hidden="true" />
+      <div className="education-shell">
+        <header className="education-heading reveal">
+          <div>
+            <span className="education-eyebrow">04 / Academic foundation</span>
+            <h2>
+              Trained to question.
+              <span>Built to solve.</span>
+            </h2>
+          </div>
+          <p>
+            The formal foundation behind my engineering practice — from
+            mathematics and computing fundamentals to information technology at
+            IIIT Lucknow.
+          </p>
+        </header>
+
+        <div className="education-layout">
+          <aside className="education-overview reveal">
+            <span>Academic journey</span>
+            <strong>
+              {earliestYear}
+              <i>—</i>
+              {latestYear}
+            </strong>
+
+            <div className="education-overview-line" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+
+            <div className="education-overview-stats">
+              <div>
+                <strong>{records.length}</strong>
+                <span>Milestones</span>
+              </div>
+              <div>
+                <strong>{institutionCount}</strong>
+                <span>Institutions</span>
+              </div>
+              <div>
+                <strong>{latestYear - earliestYear}</strong>
+                <span>Year span</span>
+              </div>
+            </div>
+
+            <p>
+              A continuous path from core sciences to production software
+              engineering.
+            </p>
+          </aside>
+
+          <div className="education-records">
+            {records.map((record, index) => (
+              <EducationRecord
+                record={record}
+                index={index}
+                featured={index === 0}
+                key={`${record.institution}-${record.credential}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
